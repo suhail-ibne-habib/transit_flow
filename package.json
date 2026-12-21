@@ -1,0 +1,11 @@
+{
+  "name": "transit-flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Transit Flow — bus ticket booking webapp",
+  "scripts": {
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "install:all": "npm install --prefix client && npm install --prefix server"
+  }
+}
