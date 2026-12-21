@@ -8,6 +8,8 @@ const bookingsRouter = require('./routes/bookings');
 const adminCitiesRouter = require('./routes/adminCities');
 const adminRoutesRouter = require('./routes/adminRoutes');
 const adminTripsRouter = require('./routes/adminTrips');
+const adminBookingsRouter = require('./routes/adminBookings');
+const adminDashboardRouter = require('./routes/adminDashboard');
 
 async function createApp(auth) {
   const { toNodeHandler } = await import('better-auth/node');
@@ -36,6 +38,8 @@ async function createApp(auth) {
   app.use('/api/admin/cities', adminCitiesRouter);
   app.use('/api/admin/routes', adminRoutesRouter);
   app.use('/api/admin/trips', adminTripsRouter);
+  app.use('/api/admin/bookings', adminBookingsRouter);
+  app.use('/api/admin/dashboard', adminDashboardRouter);
 
   app.use((err, _req, res, _next) => {
     const status = err.status || 500;

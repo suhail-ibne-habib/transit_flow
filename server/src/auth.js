@@ -35,9 +35,21 @@ async function initAuth() {
           defaultValue: 'customer',
           input: false,
         },
+        // Used by counter issue-ticket to match / create walk-in customers.
+        phone: {
+          type: 'string',
+          required: false,
+          input: true,
+        },
       },
     },
   });
+
+  // Sparse unique index so walk-in phone matching stays unambiguous.
+  await db.collection('user').createIndex(
+    { phone: 1 },
+    { unique: true, sparse: true, name: 'user_phone_unique' },
+  );
 
   return auth;
 }

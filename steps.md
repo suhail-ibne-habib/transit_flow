@@ -2,7 +2,7 @@
 
 Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: React (Vite) + JS, Tailwind, shadcn/ui, Express, MongoDB/Mongoose, betterauth.js. No TypeScript.
 
-**Current focus: backend API only.** Phase 4 (search & booking) is done — next is Phase 5 (admin counter & bookings). Frontend work stays deferred.
+**Current focus: backend API only.** Phase 5 (admin counter & bookings) is done — next is Phase 6 (API polish & verify). Frontend work stays deferred.
 
 ---
 
@@ -68,14 +68,14 @@ Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: Rea
 
 ---
 
-## Phase 5 — Admin counter & bookings APIs
+## Phase 5 — Admin counter & bookings APIs ✅
 
-20. Admin issue-ticket API:
-    - Trip + seats + passenger name/phone (email optional)
-    - Link to existing user if email/phone matches; else create lightweight customer (phone required)
-    - `bookedBy: admin`, `status: confirmed`
-21. Admin bookings list API: filter/search; view details; cancel if needed.
-22. Optional light dashboard stats API (counts: cities, routes, trips, recent bookings).
+20. ~~Admin issue-ticket API:~~
+    - ~~Trip + seats + passenger name/phone (email optional)~~
+    - ~~Link to existing user if email/phone matches; else create lightweight customer (phone required)~~
+    - ~~`bookedBy: admin`, `status: confirmed`~~
+21. ~~Admin bookings list API: filter/search; view details; cancel if needed.~~
+22. ~~Optional light dashboard stats API (counts: cities, routes, trips, recent bookings).~~
 
 ---
 
