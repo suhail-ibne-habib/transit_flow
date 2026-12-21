@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { authClient } from '@/lib/auth-client'
+import { returnToFromLocation } from '@/lib/auth-redirect'
 
 export function ProtectedRoute({ children, requireAdmin = false }) {
   const location = useLocation()
@@ -14,7 +15,13 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
   }
 
   if (!session?.user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: returnToFromLocation(location) }}
+      />
+    )
   }
 
   if (requireAdmin && session.user.role !== 'admin') {

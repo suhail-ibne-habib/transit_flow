@@ -106,3 +106,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ticket print / Save as PDF — hide chrome, keep the ticket block */
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  header,
+  nav,
+  [data-global-fetching-bar],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  [data-print-ticket] {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    break-inside: avoid;
+  }
+}

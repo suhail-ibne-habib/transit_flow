@@ -2,7 +2,7 @@
 
 Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack detail: [stacks.md](./stacks.md). Language: JavaScript only (no TypeScript).
 
-**Current focus: Phase 8 — Customer frontend.** Phases 0–7 are done. Design: [transitflow_design_system.md](./transitflow_design_system.md) + `client/design-references/` (`home.html`, `customer_booking.html`, `user_profile.html`). Caching: `@tanstack/react-query` + global `useIsFetching` loading bar.
+**Current focus: Phase 8 — Customer frontend** (through 8.7 ✅). Phases 0–8 complete. Design: [transitflow_design_system.md](./transitflow_design_system.md) + `client/design-references/` (`home.html`, `customer_booking.html`, `user_profile.html`). Caching: `@tanstack/react-query` + global `useIsFetching` loading bar.
 
 **Auth gate (locked):** search may be public; seats/confirm + My Trips require login. Redirect to `/login` (→ register) with return URL if not signed in.
 
@@ -173,56 +173,56 @@ Login/register first for booking. Design refs: `home.html`, `customer_booking.ht
 53. ~~Reuse shared `client/src/lib/format.js` (corridor, fare BDT, datetime) — no page-local copies.~~
 54. ~~No extra customer layout: `AppNav` is enough for home / book / My Trips chrome (avoid a second admin-style shell).~~
 
-### 8.2 Reusable customer chrome & routes
+### 8.2 Reusable customer chrome & routes ✅
 
-55. Evolve **`AppNav`** into a maintainable customer nav component:
-    - Links: Home, Tickets & Fares (or Book), **My Trips** (visible when session exists)
-    - Auth cluster: Log in / Register when signed out; display name + Log out when signed in
-    - Keep hidden on `/admin/*`
-56. Extract small reusable pieces if the file grows (e.g. `CustomerNavLinks`, auth actions) — keep one composition matching design refs.
-57. Wire routes in `App.jsx`:
-    - Public: `/` (home + search entry), `/book` (search results) as needed
-    - Protected: `/book/:tripId` (seats + confirm), `/my-trips`, ticket print/detail route
-58. Ensure catch-all and admin nesting stay correct; customer pages do not use `AdminLayout`.
+55. ~~Evolve **`AppNav`** into a maintainable customer nav component:~~
+    - ~~Links: Home, Tickets & Fares (or Book), **My Trips** (visible when session exists)~~
+    - ~~Auth cluster: Log in / Register when signed out; display name + Log out when signed in~~
+    - ~~Keep hidden on `/admin/*`~~
+56. ~~Extract small reusable pieces if the file grows (e.g. `CustomerNavLinks`, auth actions) — keep one composition matching design refs.~~
+57. ~~Wire routes in `App.jsx`:~~
+    - ~~Public: `/` (home + search entry), `/book` (search results) as needed~~
+    - ~~Protected: `/book/:tripId` (seats + confirm), `/my-trips`, ticket print/detail route (`/tickets/:idOrCode`)~~
+58. ~~Ensure catch-all and admin nesting stay correct; customer pages do not use `AdminLayout`.~~
 
-### 8.3 Auth gate
+### 8.3 Auth gate ✅
 
-59. Wrap seat/confirm, My Trips, and owner ticket routes in existing `ProtectedRoute`.
-60. Preserve **full** return URL in `state.from` (`pathname` + `search`) so trip/date context survives login.
-61. Register page: add optional **phone** field via better-auth `additionalFields`; after register, navigate to `from` like login.
-62. Soft UX: booking CTA when signed out can say “Sign in to continue” before redirect.
-63. Confirm no guest `POST /api/bookings` path is added on the client.
+59. ~~Wrap seat/confirm, My Trips, and owner ticket routes in existing `ProtectedRoute`.~~
+60. ~~Preserve **full** return URL in `state.from` (`pathname` + `search`) so trip/date context survives login.~~
+61. ~~Register page: add optional **phone** field via better-auth `additionalFields`; after register, navigate to `from` like login.~~
+62. ~~Soft UX: booking CTA when signed out can say “Sign in to continue” before redirect.~~
+63. ~~Confirm no guest `POST /api/bookings` path is added on the client.~~
 
-### 8.4 Home + search (public)
+### 8.4 Home + search (public) ✅
 
-64. Rebuild `HomePage` toward `home.html`: brand-forward hero + search form (origin, destination, date) using active cities API.
-65. On submit, navigate to results with query params (or inline results) — keep URL shareable.
-66. Trip results list from search API: loading skeleton, empty state, error state.
-67. Selecting a trip navigates to seats step (`/book/:tripId` …); auth gate applies there if not logged in.
+64. ~~Rebuild `HomePage` toward `home.html`: brand-forward hero + search form (origin, destination, date) using active cities API.~~
+65. ~~On submit, navigate to results with query params (or inline results) — keep URL shareable.~~
+66. ~~Trip results list from search API: loading skeleton, empty state, error state.~~
+67. ~~Selecting a trip navigates to seats step (`/book/:tripId` …); auth gate applies there if not logged in.~~
 
-### 8.5 Seats + confirm (protected)
+### 8.5 Seats + confirm (protected) ✅
 
-68. Seats page: load trip summary + `GET /api/trips/:id/seats`; reuse shared **`SeatMap`**.
-69. Passenger form (`passengerName`, `passengerPhone`); prefill from session name/phone when available.
-70. Show live total: `route.fare * selectedSeats.length` with BDT.
-71. Confirm button: disable when no seats / invalid form; call `POST /api/bookings` with credentials.
-72. Handle `409` seat conflicts: show message, refetch seats, clear conflicting selection.
-73. On success: invalidate seats/bookings queries; navigate to ticket detail or My Trips with the new `ticketCode`.
+68. ~~Seats page: load trip summary + `GET /api/trips/:id/seats`; reuse shared **`SeatMap`**.~~
+69. ~~Passenger form (`passengerName`, `passengerPhone`); prefill from session name/phone when available.~~
+70. ~~Show live total: `route.fare * selectedSeats.length` with BDT.~~
+71. ~~Confirm button: disable when no seats / invalid form; call `POST /api/bookings` with credentials.~~
+72. ~~Handle `409` seat conflicts: show message, refetch seats, clear conflicting selection.~~
+73. ~~On success: invalidate seats/bookings queries; navigate to ticket detail or My Trips with the new `ticketCode`.~~
 
-### 8.6 My Trips + ticket (protected)
+### 8.6 My Trips + ticket (protected) ✅
 
-74. Build **My Trips** page from `user_profile.html`: upcoming / past (or confirmed / cancelled) from `GET /api/bookings`.
-75. Trip cards: corridor, departure, seats, fare, ticket code, status — link to ticket detail.
-76. Skip loyalty points, SMS/email preference toggles, and other mock-only blocks unless backed by an API.
-77. Ticket detail / print-download page: unique code + seats + trip info; print-friendly CSS (and PDF download if already patterned).
-78. Optional: cancel own confirmed booking via existing cancel API + confirm dialog; free seats via invalidation.
+74. ~~Build **My Trips** page from `user_profile.html`: upcoming / past (or confirmed / cancelled) from `GET /api/bookings`.~~
+75. ~~Trip cards: corridor, departure, seats, fare, ticket code, status — link to ticket detail.~~
+76. ~~Skip loyalty points, SMS/email preference toggles, and other mock-only blocks unless backed by an API.~~
+77. ~~Ticket detail / print-download page: unique code + seats + trip info; print-friendly CSS (and PDF download if already patterned).~~
+78. ~~Optional: cancel own confirmed booking via existing cancel API + confirm dialog; free seats via invalidation.~~
 
-### 8.7 Customer polish
+### 8.7 Customer polish ✅
 
-79. Empty and error states on all new customer screens (search, seats, My Trips, ticket).
-80. Ensure customer fetches drive the global fetching bar (`useIsFetching`).
-81. Confirm v1 exclusions stay out: guest checkout, payments, forgot-password, claim walk-in, SSO.
-82. Manual smoke path: register → search → book → My Trips → open ticket (Playwright later via playwright-e2e subagent if requested).
+79. ~~Empty and error states on all new customer screens (search, seats, My Trips, ticket).~~
+80. ~~Ensure customer fetches drive the global fetching bar (`useIsFetching`) — `GlobalFetchingBar` mounted once in `AppShell` (fixed top).~~
+81. ~~Confirm v1 exclusions stay out: guest checkout, payments, forgot-password, claim walk-in, SSO.~~
+82. ~~Manual smoke path: register → search → book → My Trips → open ticket (`npm run smoke --prefix server`; Playwright later via playwright-e2e if requested).~~
 
 ---
 

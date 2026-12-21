@@ -9,6 +9,11 @@ export const authClient = createAuthClient({
         role: {
           type: ['customer', 'admin'],
         },
+        // Optional on register; also used for passenger prefill later.
+        phone: {
+          type: 'string',
+          required: false,
+        },
       },
     }),
   ],

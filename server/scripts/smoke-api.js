@@ -191,6 +191,8 @@ async function run() {
   const seats = await request(customer, 'GET', `/api/trips/${tripId}/seats`);
   assertOk(seats, 'seat map');
   assert(Array.isArray(seats.data.seats) && seats.data.seats.length === 40, '40 seats');
+  assert(seats.data.trip?.route?.fare != null, 'seats includes trip summary fare');
+  assert(seats.data.currency === 'BDT', 'seats currency BDT');
   mark('customer seat map');
 
   const book = await request(customer, 'POST', '/api/bookings', {

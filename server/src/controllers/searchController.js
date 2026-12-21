@@ -81,12 +81,12 @@ async function searchTrips(req, res, next) {
 }
 
 /**
- * Seat map + taken seats for a bookable trip.
+ * Seat map + taken seats for a bookable trip, plus summary for the booking UI.
  */
 async function getTripSeats(req, res, next) {
   try {
     const id = requireObjectId(req.params.id, 'trip id');
-    const { trip } = await assertTripBookable(id);
+    const { trip, route } = await assertTripBookable(id);
 
     const seats = getSeatIdsForLayout(trip.layout);
     const takenSeats = await getTakenSeatsForTrip(trip._id);
@@ -97,6 +97,32 @@ async function getTripSeats(req, res, next) {
       seats,
       takenSeats,
       availableCount: seats.length - takenSeats.length,
+      currency: CURRENCY,
+      trip: {
+        _id: trip._id,
+        departureAt: trip.departureAt,
+        layout: trip.layout,
+        status: trip.status,
+        route: {
+          _id: route._id,
+          fare: route.fare,
+          estimatedDurationMinutes: route.estimatedDurationMinutes,
+          fromCity: route.fromCity
+            ? {
+                _id: route.fromCity._id,
+                name: route.fromCity.name,
+                code: route.fromCity.code,
+              }
+            : null,
+          toCity: route.toCity
+            ? {
+                _id: route.toCity._id,
+                name: route.toCity.name,
+                code: route.toCity.code,
+              }
+            : null,
+        },
+      },
     });
   } catch (err) {
     handleMongoError(err, next);

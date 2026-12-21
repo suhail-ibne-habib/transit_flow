@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { authClient } from '@/lib/auth-client'
+import { isCustomerBookingReturnPath } from '@/lib/auth-redirect'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -12,6 +13,7 @@ export function LoginPage() {
   const from = location.state?.from || '/'
   const isAdminLogin =
     typeof from === 'string' && from.startsWith('/admin')
+  const continueBooking = isCustomerBookingReturnPath(from)
   const { data: session, isPending: sessionPending } = authClient.useSession()
 
   const [email, setEmail] = useState('')
@@ -149,7 +151,9 @@ export function LoginPage() {
       <div>
         <h1 className="font-display text-2xl font-bold tracking-tight">Log in</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Use your Transit Flow account.
+          {continueBooking
+            ? 'Sign in to continue booking your seats.'
+            : 'Use your Transit Flow account.'}
         </p>
       </div>
 
@@ -184,13 +188,21 @@ export function LoginPage() {
         ) : null}
 
         <Button type="submit" disabled={pending}>
-          {pending ? 'Signing in…' : 'Sign in'}
+          {pending
+            ? 'Signing in…'
+            : continueBooking
+              ? 'Sign in to continue'
+              : 'Sign in'}
         </Button>
       </form>
 
       <p className="text-sm text-muted-foreground">
         No account?{' '}
-        <Link to="/register" className="text-foreground underline-offset-4 hover:underline">
+        <Link
+          to="/register"
+          state={{ from }}
+          className="text-foreground underline-offset-4 hover:underline"
+        >
           Register
         </Link>
       </p>

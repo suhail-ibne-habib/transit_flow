@@ -1,6 +1,5 @@
 import { BusFrontIcon, MapPinnedIcon, RouteIcon, TicketIcon } from 'lucide-react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { GlobalFetchingBar } from '@/components/GlobalFetchingBar'
 import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
 import { cn } from '@/lib/utils'
@@ -38,9 +37,7 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="relative flex min-h-svh bg-background">
-      <GlobalFetchingBar />
-
+    <div className="flex min-h-svh bg-background">
       <aside className="flex w-[220px] shrink-0 flex-col border-r border-border/60 bg-card px-3 py-5 md:w-[240px]">
         <NavLink
           to="/admin"
