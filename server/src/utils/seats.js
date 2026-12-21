@@ -58,15 +58,20 @@ function areValidSeatsForLayout(seatNumbers, layoutKey = LAYOUT_STANDARD) {
 /**
  * Seat numbers on confirmed bookings for a trip (taken / unavailable).
  * @param {import('mongoose').Types.ObjectId|string} tripId
+ * @param {{ session?: import('mongoose').ClientSession }} [options]
  * @returns {Promise<string[]>}
  */
-async function getTakenSeatsForTrip(tripId) {
-  const bookings = await Booking.find({
+async function getTakenSeatsForTrip(tripId, options = {}) {
+  const query = Booking.find({
     trip: tripId,
     status: 'confirmed',
-  })
-    .select('seatNumbers')
-    .lean();
+  }).select('seatNumbers');
+
+  if (options.session) {
+    query.session(options.session);
+  }
+
+  const bookings = await query.lean();
 
   const taken = new Set();
   for (const booking of bookings) {

@@ -2,6 +2,9 @@ const express = require('express');
 const cors = require('cors');
 const healthRouter = require('./routes/health');
 const meRouter = require('./routes/me');
+const citiesRouter = require('./routes/cities');
+const tripsRouter = require('./routes/trips');
+const bookingsRouter = require('./routes/bookings');
 const adminCitiesRouter = require('./routes/adminCities');
 const adminRoutesRouter = require('./routes/adminRoutes');
 const adminTripsRouter = require('./routes/adminTrips');
@@ -25,6 +28,10 @@ async function createApp(auth) {
 
   app.use('/api', healthRouter);
   app.use('/api', meRouter);
+
+  app.use('/api/cities', citiesRouter);
+  app.use('/api/trips', tripsRouter);
+  app.use('/api/bookings', bookingsRouter);
 
   app.use('/api/admin/cities', adminCitiesRouter);
   app.use('/api/admin/routes', adminRoutesRouter);

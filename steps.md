@@ -2,7 +2,7 @@
 
 Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: React (Vite) + JS, Tailwind, shadcn/ui, Express, MongoDB/Mongoose, betterauth.js. No TypeScript.
 
-**Current focus: backend API only.** Finish Express models, helpers, and routes before any customer/admin UI beyond the auth shell already in place. Frontend work is deferred to a later pass.
+**Current focus: backend API only.** Phase 4 (search & booking) is done — next is Phase 5 (admin counter & bookings). Frontend work stays deferred.
 
 ---
 
@@ -51,20 +51,20 @@ Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: Rea
 
 ---
 
-## Phase 4 — Search & booking APIs
+## Phase 4 — Search & booking APIs ✅
 
-16. Public/customer APIs:
-    - List **active** cities (origin/destination)
-    - Search trips: origin + destination + date → active trips on matching active route
-    - Trip seat availability: layout + taken seat IDs
-17. Booking create API (confirm-on-book):
-    - Validate trip/route/cities active
-    - Validate selected seats exist in standard layout and are free
-    - **Atomic** reject if any seat already taken
-    - `totalFare = route.fare * selectedSeats.length` — snapshot on booking
-    - Generate unique `ticketCode`; set `status: confirmed`, `bookedBy: customer`
-18. Customer booking APIs: list own bookings; get booking by id/code (owner only).
-19. Cancel booking (owner or admin): set `cancelled`; seats become available again.
+16. ~~Public/customer APIs:~~
+    - ~~List **active** cities (origin/destination)~~
+    - ~~Search trips: origin + destination + date → active trips on matching active route~~
+    - ~~Trip seat availability: layout + taken seat IDs~~
+17. ~~Booking create API (confirm-on-book):~~
+    - ~~Validate trip/route/cities active~~
+    - ~~Validate selected seats exist in standard layout and are free~~
+    - ~~**Atomic** reject if any seat already taken~~
+    - ~~`totalFare = route.fare * selectedSeats.length` — snapshot on booking~~
+    - ~~Generate unique `ticketCode`; set `status: confirmed`, `bookedBy: customer`~~
+18. ~~Customer booking APIs: list own bookings; get booking by id/code (owner only).~~
+19. ~~Cancel booking (owner or admin): set `cancelled`; seats become available again.~~
 
 ---
 
