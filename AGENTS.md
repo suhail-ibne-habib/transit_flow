@@ -23,6 +23,25 @@ No real payment gateway: booking creates a **confirmed** ticket (cash can be col
 
 Do **not** introduce TypeScript, a different auth library, or a different DB without an explicit user request.
 
+## Context7 (required for up-to-date APIs)
+
+Agents **must** use the **Context7 MCP** (`user-context7`) before writing or changing code that depends on a library, framework, SDK, or CLI — so implementations follow current docs, not stale training data.
+
+**When (always for this stack):** React, Vite, Tailwind CSS, shadcn/ui, Express, Mongoose/MongoDB, betterauth.js, and any newly added package. Also for setup/config questions, upgrades, migrations, and library error messages.
+
+**How:**
+
+1. `resolve-library-id` — `libraryName` + a short relevance `query`
+2. Pick the best match (official source, higher benchmark / reputation; version-specific ID when the repo pins a version)
+3. `query-docs` — `libraryId` + one focused concept per call (`language: JavaScript` for this repo); split multi-topic questions into separate queries
+4. Write or edit code using what Context7 returned
+
+**Skip only for:** pure domain logic with no library API, edits that reuse APIs already present in this repo, general concepts/language syntax, everyday git/shell, or docs the user already pasted.
+
+If Context7 is unavailable, has no match, or errors (including auth/quota), continue without it and state that current docs were not checked. Prefer Context7 over web search for library APIs.
+
+Locked stack choices in this file still win over “newer alternatives” Context7 might suggest (e.g. do not switch away from betterauth or Mongoose unless the user asks).
+
 ## Project layout
 
 ```

@@ -1,12 +1,24 @@
-const app = require('./app');
-const { env } = require('./config/env');
-const { connectDb } = require('./config/db');
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
+
+const createApp = require('./app');
+const connectDb = require('./config/db');
+const { initAuth } = require('./auth');
+const seedAdmin = require('./seed/admin');
+const seedDemoData = require('./seed/demoData');
+
+const PORT = process.env.PORT || 5000;
 
 async function start() {
   try {
     await connectDb();
-    app.listen(env.port, () => {
-      console.log(`API listening on http://localhost:${env.port}`);
+    const auth = await initAuth();
+    await seedAdmin();
+    await seedDemoData();
+    const app = await createApp(auth);
+
+    app.listen(PORT, () => {
+      console.log(`API listening on http://localhost:${PORT}`);
     });
   } catch (err) {
     console.error('Failed to start server:', err.message);

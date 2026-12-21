@@ -11,7 +11,7 @@ Confirm-on-book (no payment gateway). Stack is locked in [AGENTS.md](./AGENTS.md
 | Frontend | React (Vite), JavaScript, Tailwind CSS, shadcn/ui |
 | Backend | Express.js (JavaScript) |
 | Database | MongoDB via Mongoose |
-| Auth | betterauth.js (Phase 1) |
+| Auth | betterauth.js |
 
 ## Project layout
 
@@ -57,6 +57,8 @@ npm run dev:client
 
 Health check: [http://localhost:5000/api/health](http://localhost:5000/api/health)
 
+Demo admin (seeded on API start): `admin@transitflow.local` / `Admin12345!`
+
 ## Env vars (`server/.env`)
 
 | Variable | Purpose |
@@ -64,8 +66,11 @@ Health check: [http://localhost:5000/api/health](http://localhost:5000/api/healt
 | `PORT` | API port (default `5000`) |
 | `CLIENT_ORIGIN` | CORS origin (default `http://localhost:5173`) |
 | `MONGODB_URI` | MongoDB connection string |
-| `BETTER_AUTH_SECRET` | Auth secret (used from Phase 1) |
-| `BETTER_AUTH_URL` | Auth base URL (used from Phase 1) |
+| `BETTER_AUTH_SECRET` | Auth secret |
+| `BETTER_AUTH_URL` | Auth base URL (API origin) |
+| `ADMIN_EMAIL` | Seeded demo admin email |
+| `ADMIN_PASSWORD` | Seeded demo admin password |
+| `ADMIN_NAME` | Seeded demo admin display name |
 
 ## Out of scope (v1)
 

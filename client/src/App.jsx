@@ -1,22 +1,32 @@
-import { Button } from '@/components/ui/button'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AppNav } from '@/components/AppNav'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
+import { AdminPage } from '@/pages/AdminPage'
+import { HomePage } from '@/pages/HomePage'
+import { LoginPage } from '@/pages/LoginPage'
+import { RegisterPage } from '@/pages/RegisterPage'
 
 function App() {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-4 bg-background px-6 text-center">
-      <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
-        Transit Flow
-      </p>
-      <h1 className="text-4xl font-semibold tracking-tight text-foreground">
-        Scaffold ready
-      </h1>
-      <p className="max-w-md text-muted-foreground">
-        Phase 0 is up. Client (Vite + Tailwind + shadcn) and API (Express +
-        MongoDB) are wired for the next build phases.
-      </p>
-      <Button type="button" variant="outline">
-        shadcn/ui wired
-      </Button>
-    </main>
+    <BrowserRouter>
+      <div className="min-h-svh bg-background text-foreground">
+        <AppNav />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   )
 }
 
