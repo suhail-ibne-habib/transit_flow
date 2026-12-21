@@ -1,0 +1,726 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitFlow — Customer Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-tint': '#FFEED8',
+        'on-amber-tint': '#271900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#001A9E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2638B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#1A1B23',
+        'light-tertiary': '#5F1B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#852900',
+        'light-on-tertiary-container': '#FF9F7E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FD',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FD',
+        'light-surface-container': '#EFECF7',
+        'light-surface-container-high': '#E9E7F2',
+        'light-surface-container-highest': '#E3E1EC',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E2E1F2',
+        'light-on-surface-variant': '#454654',
+        'light-outline': '#757685',
+        'light-outline-variant': '#C5C5D6',
+        'light-inverse-surface': '#2F3038',
+        'light-inverse-on-surface': '#F1EFFA',
+        'light-inverse-primary': '#BCC2FF',
+        'dark-primary': '#BCC2FF',
+        'dark-on-primary': '#001999',
+        'dark-primary-container': '#2638B5',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#1A1B23',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#852900',
+        'dark-on-tertiary-container': '#FF9F7E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EC',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383841',
+        'dark-surface-container-lowest': '#0D0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#292931',
+        'dark-surface-container-highest': '#34343C',
+        'dark-on-surface': '#E3E1EC',
+        'dark-surface-variant': '#454654',
+        'dark-on-surface-variant': '#C5C5D6',
+        'dark-outline': '#8F8F9F',
+        'dark-outline-variant': '#454654',
+        'dark-inverse-surface': '#E3E1EC',
+        'dark-inverse-on-surface': '#2F3038',
+        'dark-inverse-primary': '#4051CC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../home/Home.html#about" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">About Us</a>
+          <a href="../home/Home.html#services" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">How to book a ticket</a>
+          <a href="#footer" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">Customer service</a>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../admin-login/AdminLogin.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-inverse-on-surface hover:text-light-secondary-container transition-colors" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Admin Portal</span>
+          </a>
+          <div class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-inverse-on-surface/90" data-design-text-token="label-md">
+            <span>ENG</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main White Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/40 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">TransitFlow</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../home/Home.html#products" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Travel &amp; Coaches</a>
+          <a href="CustomerBooking.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary-container pb-gutter-xs" data-design-text-token="label-lg">Tickets &amp; Fares</a>
+          <a href="../home/Home.html#services" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Traveler Services</a>
+          <a href="../home/Home.html#news" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">City Guides</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Dispatch</a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface" aria-label="Toggle menu" aria-expanded="false">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-light-outline-variant/40 bg-light-surface-container-lowest px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../home/Home.html#products" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Travel &amp; Coaches</a>
+          <a href="CustomerBooking.html" class="font-label text-label-lg text-light-primary py-gutter-xs" data-design-text-token="label-lg">Tickets &amp; Fares</a>
+          <a href="../home/Home.html#services" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Traveler Services</a>
+          <a href="../home/Home.html#news" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">City Guides</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Dispatch</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Route Search & Trip Header Bar -->
+      <section aria-label="Route selection" class="bg-light-secondary-container rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../home/Home.html" aria-label="Back to Home" class="w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-on-secondary-container hover:bg-light-surface-container-lowest flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-secondary-container" data-design-text-token="headline-md">Book Your Coach</h1>
+            <p class="font-body text-body-sm text-light-on-secondary-container/85" data-design-text-token="body-sm">Select your departure, pick seats, and receive an instant digital boarding pass.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="sr-only">From</span>
+            <select id="origin-select" class="rounded bg-light-surface-container-lowest border border-light-outline-variant/40 font-body text-body-md text-light-on-surface py-gutter-sm px-gutter-md focus:border-light-primary focus:ring-light-primary">
+              <option value="San Francisco">San Francisco</option>
+              <option value="Seattle">Seattle</option>
+              <option value="Boston">Boston</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="sr-only">To</span>
+            <select id="dest-select" class="rounded bg-light-surface-container-lowest border border-light-outline-variant/40 font-body text-body-md text-light-on-surface py-gutter-sm px-gutter-md focus:border-light-primary focus:ring-light-primary">
+              <option value="Los Angeles">Los Angeles</option>
+              <option value="San Diego">San Diego</option>
+              <option value="NYC">NYC</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="sr-only">Travel date</span>
+            <select id="date-select" class="rounded bg-light-surface-container-lowest border border-light-outline-variant/40 font-mono text-mono-sm text-light-on-surface py-gutter-sm px-gutter-md focus:border-light-primary focus:ring-light-primary">
+              <option value="23rd Dec">23 Dec 2026</option>
+              <option value="24th Dec">24 Dec 2026</option>
+              <option value="25th Dec">25 Dec 2026</option>
+              <option value="26th Dec">26 Dec 2026</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Main Booking Grid: Left Workspace + Right Royal Cobalt Ticket Rail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Booking Flow (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Step 1: Select Coach Departure -->
+          <section class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Choose Departure</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">All prices include reserved seating</span>
+            </div>
+
+            <div id="coach-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <button type="button" data-coach="Express 402" data-time="08:30 AM" data-price="18.50" data-terminal="Salesforce Transit Ctr" aria-pressed="true" class="coach-card text-left rounded-lg p-gutter-md bg-light-secondary-container/20 border-2 border-light-secondary-container flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">08:30 AM</span>
+                  <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Fastest</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Express 402</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Non-stop · Wi-Fi · 6h 15m</span>
+                </div>
+                <span class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">$18.50</span>
+              </button>
+
+              <button type="button" data-coach="Metro 218" data-time="11:15 AM" data-price="22.00" data-terminal="Salesforce Transit Ctr" aria-pressed="false" class="coach-card text-left rounded-lg p-gutter-md bg-light-surface-container-low border-2 border-transparent hover:border-light-outline-variant flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">11:15 AM</span>
+                  <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Double-Deck</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Metro 218</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Panoramic deck · 6h 40m</span>
+                </div>
+                <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$22.00</span>
+              </button>
+
+              <button type="button" data-coach="Nightliner 104" data-time="06:00 PM" data-price="26.00" data-terminal="Bay 4 · Gate B" aria-pressed="false" class="coach-card text-left rounded-lg p-gutter-md bg-light-surface-container-low border-2 border-transparent hover:border-light-outline-variant flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">06:00 PM</span>
+                  <span class="rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Sleeper</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nightliner 104</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Extra legroom · 6h 25m</span>
+                </div>
+                <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$26.00</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 2: Interactive 2+2 Coach Seat Map -->
+          <section class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col items-center gap-gutter-md">
+            <div class="w-full flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2. Select Your Seats</h2>
+              <span id="coach-seat-subtitle" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Express 402 · $18.50 / seat</span>
+            </div>
+
+            <div class="w-full max-w-md flex flex-col items-center gap-gutter-xs pt-gutter-xs">
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-high"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Front of Coach (Driver)</span>
+            </div>
+
+            <div id="seat-grid" class="w-full max-w-md flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-5 items-center gap-gutter-sm">
+                <button type="button" data-seat="1A" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">1A</span></button>
+                <button type="button" data-seat="1B" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">1B</span></button>
+                <span class="text-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1</span>
+                <button type="button" data-seat="1C" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">1C</span></button>
+                <button type="button" data-seat="1D" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">1D</span></button>
+              </div>
+
+              <div class="grid grid-cols-5 items-center gap-gutter-sm">
+                <button type="button" data-seat="2A" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">2A</span></button>
+                <button type="button" data-seat="2B" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">2B</span></button>
+                <span class="text-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">2</span>
+                <button type="button" data-seat="2C" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">2C</span></button>
+                <button type="button" data-seat="2D" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">2D</span></button>
+              </div>
+
+              <div class="grid grid-cols-5 items-center gap-gutter-sm">
+                <button type="button" data-seat="3A" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">3A</span></button>
+                <button type="button" data-seat="3B" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">3B</span></button>
+                <span class="text-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">3</span>
+                <button type="button" data-seat="3C" data-state="selected" class="seat-btn h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_6px_14px_-4px_rgba(254,183,0,0.45)] font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">3C</span></button>
+                <button type="button" data-seat="3D" data-state="selected" class="seat-btn h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_6px_14px_-4px_rgba(254,183,0,0.45)] font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">3D</span></button>
+              </div>
+
+              <div class="grid grid-cols-5 items-center gap-gutter-sm">
+                <button type="button" data-seat="4A" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">4A</span></button>
+                <button type="button" data-seat="4B" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">4B</span></button>
+                <span class="text-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4</span>
+                <button type="button" data-seat="4C" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">4C</span></button>
+                <button type="button" data-seat="4D" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">4D</span></button>
+              </div>
+
+              <div class="grid grid-cols-5 items-center gap-gutter-sm">
+                <button type="button" data-seat="5A" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">5A</span></button>
+                <button type="button" data-seat="5B" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">5B</span></button>
+                <span class="text-center font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">5</span>
+                <button type="button" data-seat="5C" data-state="sold" disabled class="seat-btn h-10 rounded-md bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-not-allowed"><span data-design-text-token="mono-sm">5C</span></button>
+                <button type="button" data-seat="5D" data-state="available" class="seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors"><span data-design-text-token="mono-sm">5D</span></button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3.5 h-3.5 rounded-sm bg-light-secondary-container inline-block"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Selected</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3.5 h-3.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant inline-block"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Available</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3.5 h-3.5 rounded-sm bg-light-primary-container inline-block"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sold</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Passenger Details -->
+          <section class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">3. Passenger Details</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input id="passenger-name" type="text" value="Maya Lin" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email for E-Ticket</span>
+                <input id="passenger-email" type="email" value="maya.lin@example.org" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Phone</span>
+                <input id="passenger-phone" type="tel" value="+1 (415) 555-0142" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Luggage Option</span>
+                <select id="luggage-select" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                  <option value="0">1 Carry-on + 1 Under-coach Bag (Included)</option>
+                  <option value="8">Extra Checked Suitcase (+$8.00)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Royal Cobalt Ticket & Checkout Rail (4 cols) -->
+        <aside class="lg:col-span-4 rounded-xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(38,56,181,0.14)] flex flex-col">
+          <!-- Top Royal Cobalt Ticket Section -->
+          <div class="bg-light-primary-container text-light-on-primary-container p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Ticket Summary</span>
+              <span id="ticket-count-badge" class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+            </div>
+
+            <article data-component-id="card-ticket" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-md shadow-[0_20px_40px_-12px_rgba(0,12,97,0.35)] flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span id="ticket-route" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">San Francisco → Los Angeles</span>
+              </div>
+              <span id="ticket-datetime" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">23rd Dec, 08:30 AM</span>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Terminal</span>
+                  <span id="ticket-terminal" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Salesforce Transit Ctr</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Order</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">TF9104K</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coach</span>
+                  <span id="ticket-coach" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Express 402</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Seats</span>
+                  <span id="ticket-seats" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3C, 3D</span>
+                </div>
+              </div>
+
+              <div class="border-t border-dashed border-light-outline-variant my-gutter-xs"></div>
+
+              <svg viewBox="0 0 220 36" class="w-full h-9 text-light-on-surface" role="img" aria-label="Boarding barcode">
+                <rect x="4" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="10" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="16" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="25" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="31" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="39" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="45" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="55" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="61" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="68" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="77" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="83" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="91" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="97" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="106" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="113" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="119" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="129" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="135" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="143" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="150" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="156" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="165" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="171" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="179" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="185" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="195" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="202" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="208" y="2" width="5" height="32" fill="currentColor"></rect>
+              </svg>
+            </article>
+
+            <span class="font-body text-body-sm text-light-on-primary-container/85" data-design-text-token="body-sm">Instant QR boarding pass sent after checkout</span>
+          </div>
+
+          <!-- Bottom White Checkout Section -->
+          <div class="bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Seat Fare</span>
+                <span id="fare-subtotal" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$ 37.00</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Luggage &amp; Service Fee</span>
+                <span id="fare-extras" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$ 0.00</span>
+              </div>
+              <div class="border-t border-light-outline-variant/40 pt-gutter-sm mt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Checkout</span>
+                <span id="fare-total-label" class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">$ 37.00</span>
+              </div>
+            </div>
+
+            <div id="checkout-feedback" hidden class="px-gutter-md py-gutter-sm rounded-md bg-amber-tint text-on-amber-tint font-body text-body-sm" data-design-text-token="body-sm">
+              Booking TF9104K confirmed. E-ticket sent to Maya Lin.
+            </div>
+
+            <button id="checkout-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full flex items-center justify-between px-gutter-lg py-3.5 rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_8px_20px_-4px_rgba(254,183,0,0.45)] hover:brightness-95 active:scale-[0.99] transition-colors cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirm &amp; Pay</span>
+              <span id="checkout-total" class="font-headline text-title-lg tabular-nums" data-design-text-token="title-lg">$ 37.00</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Dark Slate Footer -->
+    <footer id="footer" class="bg-light-inverse-surface text-light-inverse-on-surface mt-section">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline/30">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-inverse-on-surface" data-design-text-token="headline-sm">TransitFlow</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">call</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+1 (800) 555-0194</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">mail</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">support@transitflow.io</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Traveler Services</h3>
+            <a href="../home/Home.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Route Finder</a>
+            <a href="CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Schedules &amp; Frequencies</a>
+            <a href="CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Live Travel Times</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Tickets &amp; Fares</h3>
+            <a href="CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Book a Seat</a>
+            <a href="CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">TransitFlow Pass</a>
+            <a href="../home/Home.html#services" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Retail Outlets</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Operations</h3>
+            <a href="../admin-login/AdminLogin.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Admin Sign In</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Booking Overview</a>
+            <a href="../bus-management/BusManagement.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Route Management</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Contact Us</h3>
+            <a href="../home/Home.html#about" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">About TransitFlow</a>
+            <a href="../home/Home.html#news" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Press &amp; News</a>
+            <a href="#footer" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Help Center</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-inverse-on-surface/70" data-design-text-token="body-sm">
+            © 2026 TransitFlow | All Rights Reserved
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var seatPrice = 18.5;
+      var activeTime = '08:30 AM';
+      var activeCoach = 'Express 402';
+
+      var originSelect = document.getElementById('origin-select');
+      var destSelect = document.getElementById('dest-select');
+      var dateSelect = document.getElementById('date-select');
+      var luggageSelect = document.getElementById('luggage-select');
+
+      var ticketRoute = document.getElementById('ticket-route');
+      var ticketDateTime = document.getElementById('ticket-datetime');
+      var ticketTerminal = document.getElementById('ticket-terminal');
+      var ticketCoach = document.getElementById('ticket-coach');
+      var ticketSeats = document.getElementById('ticket-seats');
+      var ticketCountBadge = document.getElementById('ticket-count-badge');
+      var coachSeatSubtitle = document.getElementById('coach-seat-subtitle');
+
+      var fareSubtotal = document.getElementById('fare-subtotal');
+      var fareExtras = document.getElementById('fare-extras');
+      var fareTotalLabel = document.getElementById('fare-total-label');
+      var checkoutTotal = document.getElementById('checkout-total');
+      var checkoutBtn = document.getElementById('checkout-btn');
+      var checkoutFeedback = document.getElementById('checkout-feedback');
+
+      var coachCards = document.querySelectorAll('.coach-card');
+      var seatButtons = document.querySelectorAll('.seat-btn');
+
+      function updateSummary() {
+        var selected = [];
+        seatButtons.forEach(function (btn) {
+          if (btn.getAttribute('data-state') === 'selected') {
+            selected.push(btn.getAttribute('data-seat'));
+          }
+        });
+        var count = selected.length;
+        var subtotal = count * seatPrice;
+        var extras = luggageSelect ? Number(luggageSelect.value || 0) : 0;
+        var total = count > 0 ? subtotal + extras : 0;
+
+        if (ticketRoute && originSelect && destSelect) {
+          ticketRoute.textContent = originSelect.value + ' \u2192 ' + destSelect.value;
+        }
+        if (ticketDateTime && dateSelect) {
+          ticketDateTime.textContent = dateSelect.value + ', ' + activeTime;
+        }
+        if (ticketCoach) ticketCoach.textContent = activeCoach;
+        if (coachSeatSubtitle) coachSeatSubtitle.textContent = activeCoach + ' \u00b7 $' + seatPrice.toFixed(2) + ' / seat';
+        if (ticketSeats) ticketSeats.textContent = count ? selected.join(', ') : 'None';
+        if (ticketCountBadge) ticketCountBadge.textContent = String(count);
+        if (fareSubtotal) fareSubtotal.textContent = '$ ' + subtotal.toFixed(2);
+        if (fareExtras) fareExtras.textContent = '$ ' + extras.toFixed(2);
+        if (fareTotalLabel) fareTotalLabel.textContent = '$ ' + total.toFixed(2);
+        if (checkoutTotal) checkoutTotal.textContent = '$ ' + total.toFixed(2);
+        if (checkoutFeedback) checkoutFeedback.hidden = true;
+      }
+
+      coachCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          coachCards.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-secondary-container/20', 'border-light-secondary-container');
+            c.classList.add('bg-light-surface-container-low', 'border-transparent');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('bg-light-surface-container-low', 'border-transparent');
+          card.classList.add('bg-light-secondary-container/20', 'border-light-secondary-container');
+
+          activeCoach = card.getAttribute('data-coach') || 'Express 402';
+          activeTime = card.getAttribute('data-time') || '08:30 AM';
+          seatPrice = Number(card.getAttribute('data-price') || 18.5);
+          if (ticketTerminal) {
+            ticketTerminal.textContent = card.getAttribute('data-terminal') || 'Salesforce Transit Ctr';
+          }
+          updateSummary();
+        });
+      });
+
+      seatButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var state = btn.getAttribute('data-state');
+          if (state === 'sold') return;
+          if (state === 'available') {
+            btn.setAttribute('data-state', 'selected');
+            btn.className = 'seat-btn h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_6px_14px_-4px_rgba(254,183,0,0.45)] font-mono text-mono-sm cursor-pointer transition-colors';
+          } else {
+            btn.setAttribute('data-state', 'available');
+            btn.className = 'seat-btn h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container-high font-mono text-mono-sm cursor-pointer transition-colors';
+          }
+          updateSummary();
+        });
+      });
+
+      [originSelect, destSelect, dateSelect, luggageSelect].forEach(function (el) {
+        if (el) el.addEventListener('change', updateSummary);
+      });
+
+      if (checkoutBtn && checkoutFeedback) {
+        checkoutBtn.addEventListener('click', function () {
+          var count = ticketCountBadge ? ticketCountBadge.textContent : '0';
+          var nameEl = document.getElementById('passenger-name');
+          var passenger = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Passenger';
+          if (count === '0') {
+            checkoutFeedback.textContent = 'Select at least one available seat to continue.';
+            checkoutFeedback.className = 'px-gutter-md py-gutter-sm rounded-md bg-light-error-container text-light-on-error-container font-body text-body-sm';
+          } else {
+            checkoutFeedback.textContent = 'Booking TF9104K confirmed for ' + passenger + ' (' + count + ' seat(s)).';
+            checkoutFeedback.className = 'px-gutter-md py-gutter-sm rounded-md bg-amber-tint text-on-amber-tint font-body text-body-sm';
+          }
+          checkoutFeedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

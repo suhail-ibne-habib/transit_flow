@@ -2,16 +2,18 @@
 
 Bus ticket booking webapp: customer search/book/print tickets, plus an admin panel for cities, routes (with fare), trips, and counter issue-ticket.
 
-Confirm-on-book (no payment gateway). Stack is locked in [AGENTS.md](./AGENTS.md); build order is in [steps.md](./steps.md).
+Confirm-on-book (no payment gateway). Stack detail: [stacks.md](./stacks.md). Product rules: [AGENTS.md](./AGENTS.md). Build order: [steps.md](./steps.md).
 
 ## Stack
+
+See [stacks.md](./stacks.md) for packages, env, and commands. Summary:
 
 | Layer | Choice |
 |-------|--------|
 | Frontend | React (Vite), JavaScript, Tailwind CSS, shadcn/ui |
 | Backend | Express.js (JavaScript) |
 | Database | MongoDB via Mongoose |
-| Auth | betterauth.js |
+| Auth | better-auth |
 
 ## Project layout
 

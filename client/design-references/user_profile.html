@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitFlow — User Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-tint': '#FFEED8',
+        'on-amber-tint': '#271900',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#001A9E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2638B5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#1A1B23',
+        'light-tertiary': '#5F1B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#852900',
+        'light-on-tertiary-container': '#FF9F7E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FD',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FD',
+        'light-surface-container': '#EFECF7',
+        'light-surface-container-high': '#E9E7F2',
+        'light-surface-container-highest': '#E3E1EC',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E2E1F2',
+        'light-on-surface-variant': '#454654',
+        'light-outline': '#757685',
+        'light-outline-variant': '#C5C5D6',
+        'light-inverse-surface': '#2F3038',
+        'light-inverse-on-surface': '#F1EFFA',
+        'light-inverse-primary': '#BCC2FF',
+        'dark-primary': '#BCC2FF',
+        'dark-on-primary': '#001999',
+        'dark-primary-container': '#2638B5',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFDB9D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#1A1B23',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#852900',
+        'dark-on-tertiary-container': '#FF9F7E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EC',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383841',
+        'dark-surface-container-lowest': '#0D0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#292931',
+        'dark-surface-container-highest': '#34343C',
+        'dark-on-surface': '#E3E1EC',
+        'dark-surface-variant': '#454654',
+        'dark-on-surface-variant': '#C5C5D6',
+        'dark-outline': '#8F8F9F',
+        'dark-outline-variant': '#454654',
+        'dark-inverse-surface': '#E3E1EC',
+        'dark-inverse-on-surface': '#2F3038',
+        'dark-inverse-primary': '#4051CC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../home/Home.html#about" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">About Us</a>
+          <a href="../home/Home.html#services" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">How to book a ticket</a>
+          <a href="#footer" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface transition-colors" data-design-text-token="body-sm">Customer service</a>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="UserProfile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary-container" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Maya Lin</span>
+          </a>
+          <div class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-inverse-on-surface/90" data-design-text-token="label-md">
+            <span>ENG</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main White Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/40 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">TransitFlow</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../home/Home.html#products" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Travel &amp; Coaches</a>
+          <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Tickets &amp; Fares</a>
+          <a href="UserProfile.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary-container pb-gutter-xs" data-design-text-token="label-lg">My Trips</a>
+          <a href="../home/Home.html#news" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">City Guides</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors pb-gutter-xs" data-design-text-token="label-lg">Dispatch</a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface" aria-label="Toggle menu" aria-expanded="false">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" hidden class="lg:hidden border-t border-light-outline-variant/40 bg-light-surface-container-lowest px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../home/Home.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../home/Home.html#products" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Travel &amp; Coaches</a>
+          <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Tickets &amp; Fares</a>
+          <a href="UserProfile.html" class="font-label text-label-lg text-light-primary py-gutter-xs" data-design-text-token="label-lg">My Trips</a>
+          <a href="../home/Home.html#news" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">City Guides</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Dispatch</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Traveler Identity Header -->
+      <section class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">ML</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 id="profile-display-name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Maya Lin</h1>
+              <span class="rounded-full bg-amber-tint text-on-amber-tint px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">TransitFlow Pass · Gold</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              maya.lin@example.org · Member since 2024 · <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1,420 pts</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../customer-booking/CustomerBooking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_8px_20px_-4px_rgba(254,183,0,0.45)] px-gutter-lg py-gutter-sm font-label text-label-lg hover:brightness-95 transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+            <span>Book New Trip</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Trips & Account Settings (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Tab Navigation -->
+          <div class="bg-light-surface-container-lowest rounded-xl p-gutter-sm shadow-[0_20px_50px_-12px_rgba(38,56,181,0.06)] flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Profile sections">
+            <button type="button" role="tab" aria-selected="true" data-tab-target="panel-upcoming" class="profile-tab rounded-md bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer transition-colors" data-design-text-token="label-md">
+              Upcoming Trips (2)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-target="panel-past" class="profile-tab rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer transition-colors" data-design-text-token="label-md">
+              Past Trips (3)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab-target="panel-account" class="profile-tab rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer transition-colors" data-design-text-token="label-md">
+              Account &amp; Preferences
+            </button>
+          </div>
+
+          <!-- Panel 1: Upcoming Trips -->
+          <section id="panel-upcoming" role="tabpanel" class="profile-panel flex flex-col gap-gutter-md">
+            <!-- Trip Card 1 -->
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="rounded-full bg-amber-tint text-on-amber-tint px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Order TF9104K</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">23 Dec 2026 · 08:30 AM</span>
+              </div>
+
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">San Francisco → Los Angeles</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Coach Express 402 · Salesforce Transit Ctr · Seats <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3C, 3D</span>
+                  </p>
+                </div>
+                <span class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">$37.00</span>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <button type="button" data-pass-route="San Francisco → Los Angeles" data-pass-date="23rd Dec, 08:30 AM" data-pass-terminal="Salesforce Transit Ctr" data-pass-order="TF9104K" data-pass-coach="Express 402" data-pass-seats="3C, 3D" class="select-pass-btn inline-flex items-center gap-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer hover:brightness-95 transition-colors" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                  <span>Show Boarding Pass</span>
+                </button>
+                <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Change Seats</a>
+              </div>
+            </article>
+
+            <!-- Trip Card 2 -->
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="rounded-full bg-amber-tint text-on-amber-tint px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Order TF9248M</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">29 Dec 2026 · 02:15 PM</span>
+              </div>
+
+              <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">San Francisco → Sacramento</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Coach Metro 218 · Bay 4 Gate B · Seat <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1A</span>
+                  </p>
+                </div>
+                <span class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">$22.00</span>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <button type="button" data-pass-route="San Francisco → Sacramento" data-pass-date="29th Dec, 02:15 PM" data-pass-terminal="Bay 4 Gate B" data-pass-order="TF9248M" data-pass-coach="Metro 218" data-pass-seats="1A" class="select-pass-btn inline-flex items-center gap-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container px-gutter-md py-gutter-sm font-label text-label-md cursor-pointer transition-colors" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                  <span>Show Boarding Pass</span>
+                </button>
+                <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Change Seats</a>
+              </div>
+            </article>
+          </section>
+
+          <!-- Panel 2: Past Trips -->
+          <section id="panel-past" role="tabpanel" hidden class="profile-panel bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Completed Journeys</h2>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant/40">
+              <div class="py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Los Angeles → San Diego</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">04 Dec 2026 · Express 308 · Seat 2C · Order TF8410P</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$16.50</span>
+                  <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Rebook</a>
+                </div>
+              </div>
+
+              <div class="py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">San Francisco → San Jose</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 Nov 2026 · Metro 112 · Seat 4B · Order TF7982A</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$12.00</span>
+                  <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Rebook</a>
+                </div>
+              </div>
+
+              <div class="py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Seattle → Portland</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">29 Oct 2026 · Nightliner 104 · Seat 2A · Order TF7315C</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$24.00</span>
+                  <a href="../customer-booking/CustomerBooking.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Rebook</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 3: Account & Preferences -->
+          <section id="panel-account" role="tabpanel" hidden class="profile-panel bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_20px_50px_-12px_rgba(38,56,181,0.08)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Personal Details &amp; Alerts</h2>
+
+            <form id="profile-settings-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input id="input-full-name" type="text" value="Maya Lin" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Address</span>
+                <input type="email" value="maya.lin@example.org" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Phone</span>
+                <input type="tel" value="+1 (415) 555-0142" class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Home Terminal</span>
+                <select class="rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                  <option>Salesforce Transit Ctr</option>
+                  <option>Los Angeles Union Station</option>
+                  <option>Seattle King Street Hub</option>
+                </select>
+              </label>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-sm pt-gutter-xs">
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline text-light-primary-container focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">SMS gate &amp; departure reminders 45 minutes before boarding</span>
+                </label>
+                <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline text-light-primary-container focus:ring-light-primary">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Send PDF receipts and QR passes to email automatically</span>
+                </label>
+              </div>
+
+              <div id="save-feedback" hidden class="sm:col-span-2 rounded-md bg-amber-tint text-on-amber-tint px-gutter-md py-gutter-sm font-body text-body-sm" data-design-text-token="body-sm">
+                Profile preferences updated.
+              </div>
+
+              <div class="sm:col-span-2 flex justify-end pt-gutter-xs">
+                <button type="submit" class="rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_8px_20px_-4px_rgba(254,183,0,0.45)] px-gutter-lg py-gutter-sm font-label text-label-lg hover:brightness-95 cursor-pointer transition-colors" data-design-text-token="label-lg">
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Royal Cobalt Active Boarding Pass & Loyalty Card (4 cols) -->
+        <aside class="lg:col-span-4 rounded-xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(38,56,181,0.14)] flex flex-col">
+          <div class="bg-light-primary-container text-light-on-primary-container p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Active Boarding Pass</span>
+              <span class="rounded bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">TF-PASS-8841</span>
+            </div>
+
+            <article data-component-id="card-ticket" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-md shadow-[0_20px_40px_-12px_rgba(0,12,97,0.35)] flex flex-col gap-gutter-sm">
+              <span id="pass-route" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">San Francisco → Los Angeles</span>
+              <span id="pass-date" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">23rd Dec, 08:30 AM</span>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Terminal</span>
+                  <span id="pass-terminal" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Salesforce Transit Ctr</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Order</span>
+                  <span id="pass-order" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">TF9104K</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coach</span>
+                  <span id="pass-coach" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Express 402</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Seats</span>
+                  <span id="pass-seats" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3C, 3D</span>
+                </div>
+              </div>
+
+              <div class="border-t border-dashed border-light-outline-variant my-gutter-xs"></div>
+
+              <svg viewBox="0 0 220 36" class="w-full h-9 text-light-on-surface" role="img" aria-label="Boarding barcode">
+                <rect x="4" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="10" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="16" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="25" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="31" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="39" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="45" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="55" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="61" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="68" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="77" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="83" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="91" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="97" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="106" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="113" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="119" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="129" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="135" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="143" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="150" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="156" y="2" width="5" height="32" fill="currentColor"></rect>
+                <rect x="165" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="171" y="2" width="4" height="32" fill="currentColor"></rect>
+                <rect x="179" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="185" y="2" width="6" height="32" fill="currentColor"></rect>
+                <rect x="195" y="2" width="3" height="32" fill="currentColor"></rect>
+                <rect x="202" y="2" width="2" height="32" fill="currentColor"></rect>
+                <rect x="208" y="2" width="5" height="32" fill="currentColor"></rect>
+              </svg>
+            </article>
+
+            <span class="font-body text-body-sm text-light-on-primary-container/85" data-design-text-token="body-sm">Scan at the coach door 15 minutes before departure</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Available Rewards</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">1,420 pts ($14.20)</span>
+            </div>
+            <a href="../customer-booking/CustomerBooking.html" class="w-full text-center rounded-md bg-light-secondary-container text-light-on-secondary-container shadow-[0_8px_20px_-4px_rgba(254,183,0,0.45)] py-gutter-sm font-label text-label-lg hover:brightness-95 transition-colors" data-design-text-token="label-lg">
+              Book Return Trip
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Dark Slate Footer -->
+    <footer id="footer" class="bg-light-inverse-surface text-light-inverse-on-surface mt-section">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline/30">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-inverse-on-surface" data-design-text-token="headline-sm">TransitFlow</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">call</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+1 (800) 555-0194</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">mail</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">support@transitflow.io</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Traveler Services</h3>
+            <a href="../home/Home.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Route Finder</a>
+            <a href="../customer-booking/CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Schedules &amp; Frequencies</a>
+            <a href="../customer-booking/CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Live Travel Times</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Tickets &amp; Fares</h3>
+            <a href="../customer-booking/CustomerBooking.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Book a Seat</a>
+            <a href="UserProfile.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">TransitFlow Pass</a>
+            <a href="../home/Home.html#services" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Retail Outlets</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Operations</h3>
+            <a href="../admin-login/AdminLogin.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Admin Sign In</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Booking Overview</a>
+            <a href="../bus-management/BusManagement.html" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Route Management</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Contact Us</h3>
+            <a href="../home/Home.html#about" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">About TransitFlow</a>
+            <a href="../home/Home.html#news" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Press &amp; News</a>
+            <a href="#footer" class="font-body text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Help Center</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-inverse-on-surface/70" data-design-text-token="body-sm">
+            © 2026 TransitFlow | All Rights Reserved
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var tabs = document.querySelectorAll('.profile-tab');
+      var panels = document.querySelectorAll('.profile-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary-container', active);
+            t.classList.toggle('text-light-on-primary-container', active);
+            t.classList.toggle('bg-light-surface-container-low', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          panels.forEach(function (p) {
+            if (p.id === targetId) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      var passBtns = document.querySelectorAll('.select-pass-btn');
+      var passRoute = document.getElementById('pass-route');
+      var passDate = document.getElementById('pass-date');
+      var passTerminal = document.getElementById('pass-terminal');
+      var passOrder = document.getElementById('pass-order');
+      var passCoach = document.getElementById('pass-coach');
+      var passSeats = document.getElementById('pass-seats');
+
+      passBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          passBtns.forEach(function (b) {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            b.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+          btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+
+          if (passRoute) passRoute.textContent = btn.getAttribute('data-pass-route') || '';
+          if (passDate) passDate.textContent = btn.getAttribute('data-pass-date') || '';
+          if (passTerminal) passTerminal.textContent = btn.getAttribute('data-pass-terminal') || '';
+          if (passOrder) passOrder.textContent = btn.getAttribute('data-pass-order') || '';
+          if (passCoach) passCoach.textContent = btn.getAttribute('data-pass-coach') || '';
+          if (passSeats) passSeats.textContent = btn.getAttribute('data-pass-seats') || '';
+        });
+      });
+
+      var settingsForm = document.getElementById('profile-settings-form');
+      var saveFeedback = document.getElementById('save-feedback');
+      var inputFullName = document.getElementById('input-full-name');
+      var displayName = document.getElementById('profile-display-name');
+      if (settingsForm && saveFeedback) {
+        settingsForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (inputFullName && displayName && inputFullName.value.trim()) {
+            displayName.textContent = inputFullName.value.trim();
+          }
+          saveFeedback.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
