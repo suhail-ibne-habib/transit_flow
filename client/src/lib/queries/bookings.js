@@ -12,6 +12,77 @@ function toQueryString(params = {}) {
   return qs ? `?${qs}` : ''
 }
 
+function tripIdFromBooking(booking) {
+  return booking?.trip?._id || booking?.trip || null
+}
+
+function invalidateCustomerBookingCaches(qc, { tripId, idOrCode } = {}) {
+  qc.invalidateQueries({ queryKey: queryKeys.myBookings.all })
+  if (idOrCode) {
+    qc.invalidateQueries({
+      queryKey: queryKeys.myBookings.detail(idOrCode),
+    })
+  }
+  if (tripId) {
+    qc.invalidateQueries({ queryKey: queryKeys.tripSeats(tripId) })
+    // Availability on search results can change after book/cancel.
+    qc.invalidateQueries({ queryKey: ['trips', 'search'] })
+  }
+}
+
+/** Customer: list own bookings (optional status: confirmed | cancelled). */
+export function useMyBookings(params = {}, options = {}) {
+  return useQuery({
+    queryKey: queryKeys.myBookings.list(params),
+    queryFn: () => api(`/api/bookings${toQueryString(params)}`),
+    enabled: options.enabled !== false,
+  })
+}
+
+/** Customer: get own booking by Mongo id or ticket code. */
+export function useMyBooking(idOrCode, options = {}) {
+  return useQuery({
+    queryKey: queryKeys.myBookings.detail(idOrCode),
+    queryFn: () => api(`/api/bookings/${encodeURIComponent(idOrCode)}`),
+    enabled: Boolean(idOrCode) && options.enabled !== false,
+  })
+}
+
+/**
+ * Customer confirm-on-book.
+ * Body: { tripId, seatNumbers, passengerName, passengerPhone }
+ */
+export function useCreateBooking() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (body) => api('/api/bookings', { method: 'POST', body }),
+    onSuccess: (data, vars) => {
+      const booking = data?.booking
+      const tripId = vars?.tripId || tripIdFromBooking(booking)
+      invalidateCustomerBookingCaches(qc, {
+        tripId,
+        idOrCode: booking?._id || booking?.ticketCode,
+      })
+    },
+  })
+}
+
+/** Customer: cancel own confirmed booking. */
+export function useCancelMyBooking() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id }) =>
+      api(`/api/bookings/${id}/cancel`, { method: 'POST', body: {} }),
+    onSuccess: (data) => {
+      const booking = data?.booking
+      invalidateCustomerBookingCaches(qc, {
+        tripId: tripIdFromBooking(booking),
+        idOrCode: booking?._id || booking?.ticketCode,
+      })
+    },
+  })
+}
+
 export function useBookings(params = {}) {
   return useQuery({
     queryKey: queryKeys.bookings.list(params),
@@ -49,7 +120,7 @@ export function useCancelBooking() {
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ['admin', 'bookings'] })
       qc.invalidateQueries({ queryKey: queryKeys.dashboard })
-      const tripId = data?.booking?.trip?._id || data?.booking?.trip
+      const tripId = tripIdFromBooking(data?.booking)
       if (tripId) {
         qc.invalidateQueries({ queryKey: queryKeys.tripSeats(tripId) })
       }

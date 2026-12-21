@@ -12,6 +12,25 @@ function toQueryString(params = {}) {
   return qs ? `?${qs}` : ''
 }
 
+/**
+ * Customer trip search.
+ * Params: { fromCity, toCity, date } — date is YYYY-MM-DD.
+ * Disabled until all three are set (unless options.enabled overrides).
+ */
+export function useSearchTrips(params = {}, options = {}) {
+  const { fromCity, toCity, date } = params
+  const ready = Boolean(fromCity && toCity && date)
+
+  return useQuery({
+    queryKey: queryKeys.tripSearch({ fromCity, toCity, date }),
+    queryFn: () =>
+      api(
+        `/api/trips/search${toQueryString({ fromCity, toCity, date })}`,
+      ),
+    enabled: ready && options.enabled !== false,
+  })
+}
+
 export function useTrips(params = {}) {
   return useQuery({
     queryKey: queryKeys.trips.all(params),

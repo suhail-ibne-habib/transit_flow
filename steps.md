@@ -162,16 +162,16 @@ Login/register first for booking. Design refs: `home.html`, `customer_booking.ht
 
 50. ~~Document login-first auth gate in [AGENTS.md](./AGENTS.md); add [stacks.md](./stacks.md); expand this phase into micro-steps.~~
 
-### 8.1 Foundation (readable structure)
+### 8.1 Foundation (readable structure) ✅
 
-51. Add customer-facing query modules under `client/src/lib/queries/` (or shared modules with clear keys):
-    - Active cities list
-    - Trip search (origin, destination, date)
-    - Trip seats (`GET /api/trips/:id/seats`)
-    - My bookings list / by id-or-code; create booking; cancel if exposed
-52. Use stable React Query keys; mutations invalidate seats + bookings (and related trip search if needed).
-53. Reuse shared format helpers (corridor label, fare BDT, datetime) — no copy-paste from admin pages.
-54. Add a thin customer page shell only if home / book / My Trips need shared chrome beyond `AppNav` (avoid a second admin-style layout).
+51. ~~Add customer-facing query modules under `client/src/lib/queries/` (or shared modules with clear keys):~~
+    - ~~Active cities list — `useActiveCities` → `GET /api/cities`~~
+    - ~~Trip search — `useSearchTrips` → `GET /api/trips/search`~~
+    - ~~Trip seats — existing `useTripSeats` → `GET /api/trips/:id/seats`~~
+    - ~~My bookings — `useMyBookings` / `useMyBooking` / `useCreateBooking` / `useCancelMyBooking`~~
+52. ~~Stable React Query keys in `keys.js` (`activeCities`, `tripSearch`, `tripSeats`, `myBookings`); mutations invalidate seats + my bookings (+ trip search).~~
+53. ~~Reuse shared `client/src/lib/format.js` (corridor, fare BDT, datetime) — no page-local copies.~~
+54. ~~No extra customer layout: `AppNav` is enough for home / book / My Trips chrome (avoid a second admin-style shell).~~
 
 ### 8.2 Reusable customer chrome & routes
 
