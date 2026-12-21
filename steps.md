@@ -40,13 +40,14 @@ Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: Rea
 
 ---
 
-## Phase 3 — Admin CRUD APIs
+## Phase 3 — Admin CRUD APIs ✅
 
-14. Admin CRUD APIs (all behind `requireAdmin`):
-    - Cities — create/list/update; toggle `isActive`
-    - Routes — create/list/update; set fare; toggle `isActive`; validate cities exist
-    - Trips — create/list/update; attach route + `departureAt`; toggle active/status
-15. Enforce in APIs: only active cities + active routes are bookable (inactive excluded from search/book endpoints).
+14. ~~Admin CRUD APIs (all behind `requireAdmin`):~~
+    - ~~Cities — create/list/update; toggle `isActive`~~
+    - ~~Routes — create/list/update; set fare; toggle `isActive`; validate cities exist~~
+    - ~~Trips — create/list/update; attach route + `departureAt`; toggle active/status~~
+15. ~~Enforce in APIs: only active cities + active routes are bookable (inactive excluded from search/book endpoints).~~
+    - ~~Shared helpers: `findBookableRoute`, `assertTripBookable` in `server/src/utils/bookability.js` (used by Phase 4 search/book).~~
 
 ---
 

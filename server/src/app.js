@@ -2,6 +2,9 @@ const express = require('express');
 const cors = require('cors');
 const healthRouter = require('./routes/health');
 const meRouter = require('./routes/me');
+const adminCitiesRouter = require('./routes/adminCities');
+const adminRoutesRouter = require('./routes/adminRoutes');
+const adminTripsRouter = require('./routes/adminTrips');
 
 async function createApp(auth) {
   const { toNodeHandler } = await import('better-auth/node');
@@ -23,9 +26,16 @@ async function createApp(auth) {
   app.use('/api', healthRouter);
   app.use('/api', meRouter);
 
+  app.use('/api/admin/cities', adminCitiesRouter);
+  app.use('/api/admin/routes', adminRoutesRouter);
+  app.use('/api/admin/trips', adminTripsRouter);
+
   app.use((err, _req, res, _next) => {
-    console.error(err);
-    res.status(err.status || 500).json({
+    const status = err.status || 500;
+    if (status >= 500) {
+      console.error(err);
+    }
+    res.status(status).json({
       error: err.message || 'Internal server error',
     });
   });
