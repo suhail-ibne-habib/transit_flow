@@ -41,6 +41,11 @@ async function createApp(auth) {
   app.use('/api/admin/bookings', adminBookingsRouter);
   app.use('/api/admin/dashboard', adminDashboardRouter);
 
+  app.use((req, res) => {
+    res.status(404).json({ error: `Not found: ${req.method} ${req.path}` });
+  });
+
+  // Consistent API error shape: { error: string }
   app.use((err, _req, res, _next) => {
     const status = err.status || 500;
     if (status >= 500) {

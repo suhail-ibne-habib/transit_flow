@@ -1,4 +1,5 @@
 const { City, Route } = require('../models');
+const { CURRENCY } = require('../constants');
 const HttpError = require('../utils/httpError');
 const { requireObjectId, handleMongoError } = require('../utils/mongo');
 
@@ -38,7 +39,7 @@ async function listRoutes(_req, res, next) {
       .populate(CITY_POPULATE)
       .sort({ createdAt: -1 })
       .lean();
-    res.json({ routes });
+    res.json({ routes, currency: CURRENCY });
   } catch (err) {
     next(err);
   }
@@ -51,7 +52,7 @@ async function getRoute(req, res, next) {
     if (!route) {
       throw new HttpError(404, 'Route not found');
     }
-    res.json({ route });
+    res.json({ route, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }
@@ -88,7 +89,7 @@ async function createRoute(req, res, next) {
     });
 
     await route.populate(CITY_POPULATE);
-    res.status(201).json({ route });
+    res.status(201).json({ route, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }
@@ -148,7 +149,7 @@ async function updateRoute(req, res, next) {
 
     await route.save();
     await route.populate(CITY_POPULATE);
-    res.json({ route });
+    res.json({ route, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }

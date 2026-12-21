@@ -2,7 +2,7 @@
 
 Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: React (Vite) + JS, Tailwind, shadcn/ui, Express, MongoDB/Mongoose, betterauth.js. No TypeScript.
 
-**Current focus: backend API only.** Phase 5 (admin counter & bookings) is done — next is Phase 6 (API polish & verify). Frontend work stays deferred.
+**Current focus: backend APIs are solid.** Phase 6 (API polish & verify) is done — frontend work in Deferred stays next.
 
 ---
 
@@ -79,16 +79,20 @@ Ordered implementation steps from [AGENTS.md](./AGENTS.md). Stack is locked: Rea
 
 ---
 
-## Phase 6 — API polish & verify
+## Phase 6 — API polish & verify ✅
 
-23. Authz audit: customers only see own bookings; admin routes locked; booking seat race covered.
-24. Consistent error responses and fare display units (e.g. BDT) in API payloads.
-25. End-to-end API smoke (curl/Postman or similar):
-    - Admin creates city → route (fare) → trip
-    - Customer books seats → lists own bookings → fetches ticket by code
-    - Counter issues walk-in ticket
-    - Cancel frees seats; rebook same seats works
-26. Confirm v1 exclusions stay out: payments, multi-layout designer, returns, GPS, SMS/email, dynamic pricing.
+23. ~~Authz audit: customers only see own bookings; admin routes locked; booking seat race covered.~~
+    - ~~Own-booking filters + owner checks on get/cancel; all `/api/admin/*` behind `requireAdmin`.~~
+    - ~~Seat race: `SeatOccupancy` unique `(trip, seatNumber)` claimed inside the booking transaction.~~
+24. ~~Consistent error responses and fare display units (e.g. BDT) in API payloads.~~
+    - ~~`{ error: string }` via shared handler + 404; `currency: 'BDT'` from `constants.js` on fare payloads.~~
+25. ~~End-to-end API smoke (curl/Postman or similar):~~
+    - ~~`npm run smoke` → `server/scripts/smoke-api.js`~~
+    - ~~Admin creates city → route (fare) → trip~~
+    - ~~Customer books seats → lists own bookings → fetches ticket by code~~
+    - ~~Counter issues walk-in ticket~~
+    - ~~Cancel frees seats; rebook same seats works~~
+26. ~~Confirm v1 exclusions stay out: payments, multi-layout designer, returns, GPS, SMS/email, dynamic pricing.~~
 
 ---
 

@@ -1,4 +1,5 @@
 const { City, Route, Trip, Booking } = require('../models');
+const { CURRENCY } = require('../constants');
 const { handleMongoError } = require('../utils/mongo');
 
 const RECENT_BOOKING_POPULATE = {
@@ -51,7 +52,7 @@ async function getDashboard(_req, res, next) {
         },
       },
       recentBookings,
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);

@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
 const { Booking } = require('../models');
+const { CURRENCY } = require('../constants');
 const HttpError = require('../utils/httpError');
 const { assertTripBookable } = require('../utils/bookability');
 const { requireObjectId, handleMongoError } = require('../utils/mongo');
 const { areValidSeatsForLayout } = require('../utils/seats');
+const { releaseSeats } = require('../utils/seatOccupancy');
 const {
   findOrCreateCustomer,
   getUserSummary,
@@ -97,7 +99,7 @@ async function issueTicket(req, res, next) {
     res.status(201).json({
       booking: withCustomer,
       customerCreated,
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);
@@ -171,7 +173,7 @@ async function listBookings(req, res, next) {
       total,
       limit,
       skip,
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);
@@ -207,7 +209,7 @@ async function getBooking(req, res, next) {
 
     res.json({
       booking: await attachCustomer(booking),
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);
@@ -227,14 +229,22 @@ async function cancelBooking(req, res, next) {
       throw new HttpError(400, 'Booking is already cancelled');
     }
 
-    booking.status = 'cancelled';
-    await booking.save();
+    await mongoose.connection.transaction(async (session) => {
+      booking.status = 'cancelled';
+      await booking.save({ session });
+      await releaseSeats({
+        tripId: booking.trip,
+        seatNumbers: booking.seatNumbers,
+        session,
+      });
+    });
+
     await booking.populate(BOOKING_POPULATE);
 
     const lean = booking.toObject();
     res.json({
       booking: await attachCustomer(lean),
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);

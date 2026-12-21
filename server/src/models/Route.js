@@ -32,11 +32,11 @@ const routeSchema = new mongoose.Schema(
 
 routeSchema.index({ fromCity: 1, toCity: 1 }, { unique: true });
 
-routeSchema.pre('validate', function ensureDifferentCities(next) {
+// Mongoose 9: pre hooks must not use next() — sync / async / promise only.
+routeSchema.pre('validate', function ensureDifferentCities() {
   if (this.fromCity && this.toCity && String(this.fromCity) === String(this.toCity)) {
     this.invalidate('toCity', 'toCity must be different from fromCity');
   }
-  next();
 });
 
 module.exports = mongoose.model('Route', routeSchema);

@@ -1,4 +1,5 @@
 const { Trip } = require('../models');
+const { CURRENCY } = require('../constants');
 const HttpError = require('../utils/httpError');
 const { findBookableRoute, assertTripBookable } = require('../utils/bookability');
 const { requireObjectId, handleMongoError } = require('../utils/mongo');
@@ -70,7 +71,7 @@ async function searchTrips(req, res, next) {
         _id: route._id,
         fare: route.fare,
         estimatedDurationMinutes: route.estimatedDurationMinutes,
-        currency: 'BDT',
+        currency: CURRENCY,
       },
       trips,
     });

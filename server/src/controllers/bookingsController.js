@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const { Booking } = require('../models');
+const { CURRENCY } = require('../constants');
 const HttpError = require('../utils/httpError');
 const { assertTripBookable } = require('../utils/bookability');
 const { requireObjectId, handleMongoError } = require('../utils/mongo');
@@ -7,6 +8,7 @@ const {
   areValidSeatsForLayout,
   getTakenSeatsForTrip,
 } = require('../utils/seats');
+const { claimSeats, releaseSeats } = require('../utils/seatOccupancy');
 const { generateTicketCode } = require('../utils/ticketCode');
 
 const BOOKING_POPULATE = {
@@ -92,6 +94,14 @@ async function createBookingWithSeats({
       throw lastErr || new HttpError(500, 'Could not allocate ticket code');
     }
 
+    // Unique (trip, seat) occupancy — covers concurrent book races.
+    await claimSeats({
+      tripId: trip._id,
+      seatNumbers,
+      bookingId: booking._id,
+      session,
+    });
+
     return booking;
   });
 }
@@ -111,7 +121,7 @@ async function createBooking(req, res, next) {
     requireObjectId(tripId, 'tripId');
 
     const seatNumbers = normalizeSeatNumbers(rawSeats);
-    if (!seatNumbers) {
+    if (!seatNumbers || seatNumbers.length === 0) {
       throw new HttpError(400, 'seatNumbers must be a non-empty array');
     }
 
@@ -150,7 +160,7 @@ async function createBooking(req, res, next) {
     await booking.populate(BOOKING_POPULATE);
     res.status(201).json({
       booking,
-      currency: 'BDT',
+      currency: CURRENCY,
     });
   } catch (err) {
     handleMongoError(err, next);
@@ -173,7 +183,7 @@ async function listMyBookings(req, res, next) {
       .sort({ createdAt: -1 })
       .lean();
 
-    res.json({ bookings, currency: 'BDT' });
+    res.json({ bookings, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }
@@ -212,7 +222,7 @@ async function getMyBooking(req, res, next) {
       throw new HttpError(403, 'Not allowed to view this booking');
     }
 
-    res.json({ booking, currency: 'BDT' });
+    res.json({ booking, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }
@@ -237,11 +247,19 @@ async function cancelBooking(req, res, next) {
       throw new HttpError(400, 'Booking is already cancelled');
     }
 
-    booking.status = 'cancelled';
-    await booking.save();
+    await mongoose.connection.transaction(async (session) => {
+      booking.status = 'cancelled';
+      await booking.save({ session });
+      await releaseSeats({
+        tripId: booking.trip,
+        seatNumbers: booking.seatNumbers,
+        session,
+      });
+    });
+
     await booking.populate(BOOKING_POPULATE);
 
-    res.json({ booking, currency: 'BDT' });
+    res.json({ booking, currency: CURRENCY });
   } catch (err) {
     handleMongoError(err, next);
   }
